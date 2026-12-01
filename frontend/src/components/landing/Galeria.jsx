@@ -7,6 +7,16 @@ const ANP = [
   { id: 'sierra-huautla', nombre: 'Sierra de Huautla', categoria: 'Reserva de la Biosfera', estado: 'Morelos' },
 ]
 
+const videos = [
+    {
+      nombre: 'Barranca de Metztitlán',
+      id: '1250740546',
+      hash: '01824ac2c1',
+    },
+    // Agrega aquí más videos:
+    // { nombre: 'Otro video', id: 'ID_DE_VIMEO', hash: 'HASH_SI_APLICA' },
+]
+
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api/v1')
 
 function Carrusel({ anpId }) {
@@ -124,6 +134,7 @@ function Carrusel({ anpId }) {
 
 export default function Galeria() {
   const [anpActiva, setAnpActiva] = useState(ANP[0].id)
+  const [videoActivo, setVideoActivo] = useState(videos[0])
   const anp = ANP.find(a => a.id === anpActiva)
 
   return (
@@ -150,7 +161,40 @@ export default function Galeria() {
         <p className="text-sm text-arena-200/60 font-mono mb-6">{anp.categoria} · {anp.estado}</p>
 
         <Carrusel anpId={anpActiva} />
-      </div>
+        <div className="mt-20">
+          <h2 className="font-display text-4xl sm:text-5xl font-semibold leading-tight max-w-2xl mb-10">
+            Áreas naturales protegidas en video
+          </h2>
+
+          <div className="flex flex-wrap gap-3 mb-6">
+            {videos.map((video) => (
+              <button
+                key={video.id}
+                type="button"
+                onClick={() => setVideoActivo(video)}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                  videoActivo.id === video.id
+                    ? 'bg-ocre-500 text-arena-100'
+                    : 'border border-arena-100/30 text-arena-200/80 hover:border-ocre-400 hover:text-ocre-400'
+                }`}
+              >
+                {video.nombre}
+              </button>
+            ))}
+          </div>
+
+          <div className="aspect-video overflow-hidden rounded-xl bg-musgo-800/40">
+            <iframe
+              key={videoActivo.id}
+              src={`https://player.vimeo.com/video/${videoActivo.id}?h=${videoActivo.hash}`}
+              title={videoActivo.nombre}
+              className="w-full h-full"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </div>      
+      </div>          
     </section>
   )
 }
